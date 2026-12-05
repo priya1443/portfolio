@@ -1,0 +1,392 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Portfolio of Priyanka Pawar — Data Scientist, Machine Learning Engineer and AI Engineer roles.">
+  <title>Priyanka Pawar | AI & Data Science Portfolio</title>
+
+  <!-- Bootstrap 5 is the only external dependency used by this page. -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <style>
+    /* ---------- Theme tokens ---------- */
+    :root {
+      color-scheme: light;
+      --bg: #f6f8fc;
+      --surface: #ffffff;
+      --surface-2: #edf2fa;
+      --text: #172033;
+      --muted: #65718a;
+      --line: rgba(30, 48, 80, .12);
+      --accent: #5b6cff;
+      --accent-2: #16b8a6;
+      --shadow: 0 18px 50px rgba(29, 43, 79, .09);
+      --nav-bg: rgba(255,255,255,.88);
+    }
+    [data-theme="dark"] {
+      color-scheme: dark;
+      --bg: #0d1220;
+      --surface: #151d2e;
+      --surface-2: #1c2740;
+      --text: #eef2ff;
+      --muted: #a7b2ca;
+      --line: rgba(220,230,255,.12);
+      --accent: #9aa5ff;
+      --accent-2: #55d7c8;
+      --shadow: 0 18px 50px rgba(0,0,0,.25);
+      --nav-bg: rgba(13,18,32,.88);
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 86px; }
+    body {
+      margin: 0; background: var(--bg); color: var(--text);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.65; transition: background .25s ease, color .25s ease;
+    }
+    a { color: var(--accent); }
+    .navbar {
+      background: var(--nav-bg); backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--line);
+    }
+    .navbar-brand { color: var(--text) !important; font-weight: 800; letter-spacing: -.04em; }
+    .nav-link { color: var(--muted) !important; font-size: .92rem; font-weight: 600; }
+    .nav-link:hover, .nav-link:focus { color: var(--accent) !important; }
+    .navbar-toggler { border-color: var(--line); }
+    .navbar-toggler-icon { filter: var(--toggler-filter, none); }
+    [data-theme="dark"] .navbar-toggler-icon { filter: invert(1); }
+    .theme-toggle {
+      border: 1px solid var(--line); color: var(--text); background: var(--surface);
+      border-radius: 999px; padding: .48rem .8rem; font-size: .88rem; font-weight: 700;
+    }
+    .section { padding: 5.5rem 0; }
+    .section-kicker { color: var(--accent); text-transform: uppercase; letter-spacing: .16em; font-size: .75rem; font-weight: 800; }
+    .section-title { font-size: clamp(2rem, 4vw, 2.8rem); font-weight: 800; letter-spacing: -.055em; margin: .35rem 0 2rem; }
+    .muted { color: var(--muted); }
+    .surface {
+      background: var(--surface); border: 1px solid var(--line); border-radius: 1.25rem;
+      box-shadow: var(--shadow);
+    }
+    .hero {
+      min-height: 88vh; display: flex; align-items: center; padding: 7.5rem 0 4.5rem;
+      background:
+        radial-gradient(circle at 12% 18%, rgba(91,108,255,.14), transparent 32%),
+        radial-gradient(circle at 88% 75%, rgba(22,184,166,.12), transparent 30%);
+    }
+    .hero h1 { font-size: clamp(2.8rem, 7vw, 5.2rem); line-height: 1.02; letter-spacing: -.075em; font-weight: 850; }
+    .gradient-text { background: linear-gradient(110deg, var(--accent), var(--accent-2)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+    .hero-lead { color: var(--muted); font-size: clamp(1.05rem, 2vw, 1.22rem); max-width: 650px; }
+    .photo-wrap {
+      width: min(270px, 68vw); aspect-ratio: 1; border-radius: 50%; padding: 8px;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2)); margin: 0 auto;
+      box-shadow: 0 24px 70px rgba(91,108,255,.22);
+    }
+    .photo-wrap img, .photo-fallback {
+      width: 100%; height: 100%; border-radius: 50%; object-fit: cover;
+      background: var(--surface-2); display: flex; align-items: center; justify-content: center;
+    }
+    .photo-fallback { color: var(--accent); font-size: 4rem; font-weight: 850; }
+    .btn-main {
+      background: var(--accent); border: 1px solid var(--accent); color: #fff;
+      border-radius: 999px; padding: .78rem 1.25rem; font-weight: 750; text-decoration: none;
+      display: inline-flex; align-items: center; justify-content: center; gap: .45rem;
+      transition: transform .2s ease, box-shadow .2s ease;
+    }
+    .btn-main:hover { color: #fff; transform: translateY(-3px); box-shadow: 0 12px 25px rgba(91,108,255,.25); }
+    .btn-outline {
+      border: 1px solid var(--line); color: var(--text); background: var(--surface);
+      border-radius: 999px; padding: .75rem 1.15rem; font-weight: 700; text-decoration: none;
+      display: inline-flex; align-items: center; justify-content: center; gap: .4rem;
+      transition: transform .2s ease, border-color .2s ease;
+    }
+    .btn-outline:hover { color: var(--accent); border-color: var(--accent); transform: translateY(-3px); }
+    .info-line { color: var(--muted); font-size: .94rem; }
+    .info-line a { color: inherit; text-decoration: none; }
+    .info-line a:hover { color: var(--accent); }
+    .content-card { padding: 1.5rem; height: 100%; transition: transform .22s ease, border-color .22s ease; }
+    .content-card:hover { transform: translateY(-6px); border-color: rgba(91,108,255,.42); }
+    .skill-group h3, .project-card h3, .timeline-card h3 { font-size: 1.1rem; font-weight: 800; }
+    .tag {
+      display: inline-block; border-radius: 999px; padding: .35rem .7rem; margin: .2rem .15rem .2rem 0;
+      background: var(--surface-2); color: var(--muted); font-size: .8rem; font-weight: 650;
+    }
+    .project-number { color: var(--accent); font-weight: 850; letter-spacing: .08em; font-size: .78rem; }
+    .project-card { display: flex; flex-direction: column; }
+    .project-card .project-actions { margin-top: auto; padding-top: 1.25rem; display: flex; flex-wrap: wrap; gap: .55rem; }
+    .project-actions .btn-main, .project-actions .btn-outline { padding: .58rem .9rem; font-size: .86rem; }
+    .timeline-card { position: relative; padding: 1.3rem 1.4rem; }
+    .timeline-card:before { content: ""; position: absolute; left: -1px; top: 1.5rem; bottom: 1.5rem; width: 3px; border-radius: 4px; background: linear-gradient(var(--accent), var(--accent-2)); }
+    .year { color: var(--accent); font-size: .85rem; font-weight: 800; }
+    .contact-link { color: var(--text); text-decoration: none; overflow-wrap: anywhere; }
+    .contact-link:hover { color: var(--accent); }
+    footer { border-top: 1px solid var(--line); color: var(--muted); padding: 1.6rem 0; }
+    .reveal { opacity: 0; transform: translateY(22px); transition: opacity .65s ease, transform .65s ease; }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; }
+      .reveal { opacity: 1; transform: none; }
+    }
+    @media (max-width: 767.98px) {
+      .section { padding: 4.3rem 0; }
+      .hero { min-height: auto; padding-top: 7.5rem; text-align: center; }
+      .hero .hero-actions { justify-content: center; }
+      .hero .photo-wrap { margin-bottom: 2rem; }
+    }
+  </style>
+</head>
+<body>
+  <!-- Navigation -->
+  <nav class="navbar navbar-expand-lg fixed-top">
+    <div class="container">
+      <a class="navbar-brand" href="#home">PP<span class="gradient-text">.</span></a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav"
+              aria-controls="mainNav" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="mainNav">
+        <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-2">
+          <li class="nav-item"><a class="nav-link" href="#about">About</a></li>
+          <li class="nav-item"><a class="nav-link" href="#skills">Skills</a></li>
+          <li class="nav-item"><a class="nav-link" href="#projects">Projects</a></li>
+          <li class="nav-item"><a class="nav-link" href="#experience">Experience</a></li>
+          <li class="nav-item"><a class="nav-link" href="#education">Education</a></li>
+          <li class="nav-item"><a class="nav-link" href="#certifications">Certifications</a></li>
+          <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
+          <li class="nav-item ms-lg-2"><button class="theme-toggle" id="themeToggle" type="button" aria-label="Toggle color theme">◐ Theme</button></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <main>
+    <!-- Hero -->
+    <header class="hero" id="home">
+      <div class="container">
+        <div class="row align-items-center g-5">
+          <div class="col-lg-8 order-2 order-lg-1">
+            <p class="section-kicker mb-3">AI · Machine Learning · Data Science</p>
+            <h1>Priyanka<br><span class="gradient-text">Pawar.</span></h1>
+            <p class="hero-lead mt-4">Aspiring Data Scientist · Machine Learning Engineer · AI Engineer</p>
+            <p class="muted">M.Tech in Artificial Intelligence and Data Science, with a foundation in Python, SQL, machine learning, data analysis and computer vision.</p>
+            <div class="hero-actions d-flex flex-wrap gap-3 mt-4">
+              <a class="btn-main" href="#projects">Explore Projects <span aria-hidden="true">↗</span></a>
+              <a class="btn-outline" href="#contact">Get in touch</a>
+            </div>
+            <div class="info-line mt-4 d-flex flex-wrap gap-3">
+              <span>⌖ Baramati, Pune, Maharashtra</span>
+              <a href="mailto:pawarpriyanka6762@gmail.com">✉ pawarpriyanka6762@gmail.com</a>
+              <a href="tel:+919175295933">☎ +91 9175295933</a>
+            </div>
+          </div>
+          <div class="col-lg-4 order-1 order-lg-2">
+            <div class="photo-wrap">
+              <!-- Rename your image to photo.jpg and place it in the same folder as index.html, or edit this img src. -->
+              <img id="profilePhoto" src="photo.png" alt="Priyanka Pawar" onerror="this.hidden=true;document.getElementById('photoFallback').hidden=false;">
+              <div class="photo-fallback" id="photoFallback" hidden aria-label="Priyanka Pawar initials">PP</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- About -->
+    <section class="section" id="about">
+      <div class="container">
+        <div class="reveal">
+          <p class="section-kicker">A little about me</p>
+          <h2 class="section-title">About</h2>
+        </div>
+        <div class="surface content-card reveal">
+          <p class="mb-0">Dedicated M.Tech student specializing in Artificial Intelligence and Data Science with expertise in Python, SQL, Machine Learning, Data Analysis, HTML, and CSS. Passionate about AI, Deep Learning, Computer Vision, with strong analytical and problem-solving skills. Eager to apply technical knowledge and research experience to develop innovative solutions while contributing effectively to organizational success.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Skills -->
+    <section class="section" id="skills">
+      <div class="container">
+        <div class="reveal"><p class="section-kicker">What I work with</p><h2 class="section-title">Technical Skills</h2></div>
+        <div class="row g-3">
+          <div class="col-md-6 col-lg-4 reveal"><div class="surface content-card skill-group">
+            <h3>Languages</h3><span class="tag">Python</span><span class="tag">SQL</span><span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">C</span>
+          </div></div>
+          <div class="col-md-6 col-lg-4 reveal"><div class="surface content-card skill-group">
+            <h3>Libraries / Frameworks</h3><span class="tag">NumPy</span><span class="tag">Pandas</span><span class="tag">Scikit-learn</span><span class="tag">OpenCV</span>
+          </div></div>
+          <div class="col-md-6 col-lg-4 reveal"><div class="surface content-card skill-group">
+            <h3>Data Visualization</h3><span class="tag">Matplotlib</span><span class="tag">Plotly</span>
+          </div></div>
+          <div class="col-md-6 col-lg-4 reveal"><div class="surface content-card skill-group">
+            <h3>Tools</h3><span class="tag">Google Colab</span><span class="tag">VS Code</span>
+          </div></div>
+          <div class="col-md-6 col-lg-8 reveal"><div class="surface content-card skill-group">
+            <h3>Concepts</h3><span class="tag">Machine Learning</span><span class="tag">Artificial Intelligence</span><span class="tag">Deep Learning</span><span class="tag">Gen AI</span>
+          </div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Projects -->
+    <section class="section" id="projects">
+      <div class="container">
+        <div class="reveal"><p class="section-kicker">Selected work</p><h2 class="section-title">Projects</h2></div>
+        <div class="row g-4">
+          <div class="col-lg-4 reveal"><article class="surface content-card project-card">
+            <span class="project-number">PROJECT 01</span>
+            <h3 class="mt-2">House Price Prediction System</h3>
+            <p class="muted">Developed a Machine Learning web application to predict house prices based on area, age, bedrooms, bathrooms, and distance from the city center.</p>
+            <div><span class="tag">Python</span><span class="tag">Machine Learning</span><span class="tag">Flask</span><span class="tag">HTML</span><span class="tag">CSS</span></div>
+            <div class="project-actions">
+              <a class="btn-main" href="https://pawarp.pythonanywhere.com/" target="_blank" rel="noopener noreferrer">Live Demo ↗</a>
+              <a class="btn-outline" href="https://github.com/priya1443" target="_blank" rel="noopener noreferrer">GitHub Profile ↗</a>
+            </div>
+          </article></div>
+          <div class="col-lg-4 reveal"><article class="surface content-card project-card">
+            <span class="project-number">PROJECT 02</span>
+            <h3 class="mt-2">Smart Crop Prediction System</h3>
+            <p class="muted">Developed an AI-based web application to recommend suitable crops based on soil nutrients (N, P, K), temperature, pH, humidity, and rainfall.</p>
+            <div><span class="tag">Python</span><span class="tag">Machine Learning</span><span class="tag">Flask</span><span class="tag">HTML</span><span class="tag">CSS</span></div>
+            <div class="project-actions">
+              <a class="btn-main" href="https://priyap.pythonanywhere.com/" target="_blank" rel="noopener noreferrer">Live Demo ↗</a>
+              <a class="btn-outline" href="https://github.com/priya1443" target="_blank" rel="noopener noreferrer">GitHub Profile ↗</a>
+            </div>
+          </article></div>
+          <div class="col-lg-4 reveal"><article class="surface content-card project-card">
+            <span class="project-number">PROJECT 03</span>
+            <h3 class="mt-2">AI-Based Travel Itinerary Planner</h3>
+            <p class="muted">Developed an AI-powered web application to generate personalized day-wise travel itineraries based on destination, trip duration, and number of travelers, including tourist attractions, hotels, transportation, estimated expenses, and travel tips.</p>
+            <div><span class="tag">Python</span><span class="tag">Gemini API</span><span class="tag">Flask</span><span class="tag">HTML</span><span class="tag">CSS</span></div>
+            <div class="project-actions">
+              <a class="btn-main" href="https://pawarpr.pythonanywhere.com/" target="_blank" rel="noopener noreferrer">Live Demo ↗</a>
+              <a class="btn-outline" href="https://github.com/priya1443" target="_blank" rel="noopener noreferrer">GitHub Profile ↗</a>
+            </div>
+          </article></div>
+        </div>
+        <p class="muted small mt-3 reveal">GitHub buttons open the GitHub profile linked in the resume; the resume does not provide individual repository URLs.</p>
+      </div>
+    </section>
+
+    <!-- Experience -->
+    <section class="section" id="experience">
+      <div class="container">
+        <div class="reveal"><p class="section-kicker">Professional background</p><h2 class="section-title">Experience</h2></div>
+        <div class="surface timeline-card reveal">
+          <h3>Experience details not listed</h3>
+          <p class="muted mb-0">The provided resume PDF does not include a work experience or internship section.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Education -->
+    <section class="section" id="education">
+      <div class="container">
+        <div class="reveal"><p class="section-kicker">Academic background</p><h2 class="section-title">Education</h2></div>
+        <div class="row g-3">
+          <div class="col-md-6 reveal"><div class="surface timeline-card h-100">
+            <span class="year">CLASS OF 2026</span><h3 class="mt-2">M.Tech – Artificial Intelligence and Data Science</h3>
+            <p class="muted mb-1">VPKBIET, Baramati</p><strong>CGPA: 8.64</strong>
+          </div></div>
+          <div class="col-md-6 reveal"><div class="surface timeline-card h-100">
+            <span class="year">CLASS OF 2024</span><h3 class="mt-2">B.E. – Electronics and Telecommunication</h3>
+            <p class="muted mb-1">College of Engineering Phaltan</p><strong>CGPA: 7.76</strong>
+          </div></div>
+          <div class="col-md-6 reveal"><div class="surface timeline-card h-100">
+            <span class="year">CLASS OF 2021</span><h3 class="mt-2">Diploma – Computer Engineering</h3>
+            <p class="muted mb-1">SVPM Malegaon (bk), Baramati</p><strong>Percentage: 86.69</strong>
+          </div></div>
+          <div class="col-md-6 reveal"><div class="surface timeline-card h-100">
+            <span class="year">CLASS OF 2018</span><h3 class="mt-2">SSC</h3>
+            <p class="muted mb-1">Jyotirling High School, Pawarwadi</p><strong>Percentage: 84.40</strong>
+          </div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Certifications -->
+    <section class="section" id="certifications">
+      <div class="container">
+        <div class="reveal"><p class="section-kicker">Learning & development</p><h2 class="section-title">Certifications</h2></div>
+        <div class="surface content-card reveal">
+          <ul class="mb-0">
+            <li class="mb-2">Programming Foundations with Javascript, HTML and css — Duke University</li>
+            <li class="mb-2">Deep Leaning with Pytorch: Generative Adversarial Network</li>
+            <li class="mb-2">Web Designing — Coretech Computer Institue, Baramati</li>
+            <li class="mb-2">Data Analytics with Python — YBI Foundation</li>
+            <li>Machine learning with Python — YBI Foundation</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section class="section" id="contact">
+      <div class="container">
+        <div class="reveal"><p class="section-kicker">Let's connect</p><h2 class="section-title">Contact</h2></div>
+        <div class="surface content-card reveal">
+          <div class="row g-4">
+            <div class="col-md-6"><p class="muted mb-1">Email</p><a class="contact-link fw-bold" href="mailto:pawarpriyanka6762@gmail.com">pawarpriyanka6762@gmail.com</a></div>
+            <div class="col-md-6"><p class="muted mb-1">Phone</p><a class="contact-link fw-bold" href="tel:+919175295933">+91 9175295933</a></div>
+            <div class="col-md-6"><p class="muted mb-1">LinkedIn</p><a class="contact-link fw-bold" href="https://www.linkedin.com/in/priyanka-pawar-035509330" target="_blank" rel="noopener noreferrer">linkedin.com/in/priyanka-pawar-035509330 ↗</a></div>
+            <div class="col-md-6"><p class="muted mb-1">GitHub</p><a class="contact-link fw-bold" href="https://github.com/priya1443" target="_blank" rel="noopener noreferrer">github.com/priya1443 ↗</a></div>
+            <div class="col-12"><p class="muted mb-1">Location</p><strong>Baramati, Pune, Maharashtra</strong></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer><div class="container d-flex flex-column flex-sm-row justify-content-between gap-2">
+    <span>© <span id="currentYear"></span> Priyanka Pawar</span><span>AI · Machine Learning · Data Science</span>
+  </div></footer>
+
+  <!-- Bootstrap 5 bundle supplies the responsive hamburger navigation. -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    // Apply the saved theme, or follow the operating system when no preference exists.
+    const themeToggle = document.getElementById('themeToggle');
+    const systemTheme = window.matchMedia('(prefers-color-scheme: dark)');
+    function applyTheme(theme) {
+      document.documentElement.setAttribute('data-theme', theme);
+      themeToggle.setAttribute('aria-pressed', String(theme === 'dark'));
+      themeToggle.textContent = theme === 'dark' ? '☀ Light' : '☾ Dark';
+    }
+    const savedTheme = localStorage.getItem('portfolio-theme');
+    applyTheme(savedTheme || (systemTheme.matches ? 'dark' : 'light'));
+
+    themeToggle.addEventListener('click', () => {
+      const nextTheme = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      localStorage.setItem('portfolio-theme', nextTheme);
+      applyTheme(nextTheme);
+    });
+
+    // If the visitor has not chosen a theme, keep following system theme changes.
+    systemTheme.addEventListener('change', event => {
+      if (!localStorage.getItem('portfolio-theme')) applyTheme(event.matches ? 'dark' : 'light');
+    });
+
+    // Fade sections in as they enter the viewport.
+    const revealObserver = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          revealObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+    document.querySelectorAll('.reveal').forEach(element => revealObserver.observe(element));
+
+    // Close the mobile menu after a navigation link is selected.
+    document.querySelectorAll('.navbar-nav .nav-link').forEach(link => {
+      link.addEventListener('click', () => {
+        const menu = document.getElementById('mainNav');
+        if (menu.classList.contains('show') && window.bootstrap) {
+          bootstrap.Collapse.getOrCreateInstance(menu).hide();
+        }
+      });
+    });
+
+    document.getElementById('currentYear').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
